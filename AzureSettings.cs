@@ -18,7 +18,9 @@ public sealed class AzureSetting : Setting {
 
 public sealed class AzureSettings : ISettings {
   private static readonly JsonSerializerOptions JsonSerializerOptions = new() {
-    PropertyNameCaseInsensitive = true, WriteIndented = true
+    PropertyNameCaseInsensitive = true,
+    PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    WriteIndented = true
   };
 
   private readonly Dictionary<string, AzureSetting> settings;
